@@ -1,50 +1,134 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Team Task Manager Constitution
+
+## Project Purpose
+
+Build a collaborative task management system for small teams (5-20 people) to organize work, assign tasks, and track progress in real-time.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Simplicity First
+Start with the minimum viable feature set. Complexity must be justified against simpler alternatives. The constitution's Complexity Tracking mechanism MUST be used to document any deviation from this principle.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+**Rationale**: Small teams need tools they can understand and maintain. Over-engineering leads to technical debt and slower iteration.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. User Experience Over Features
+A polished core beats a bloated mess. Every feature must demonstrably improve the user experience. Feature requests that compromise UX quality are rejected.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+**Rationale**: Users value reliable, intuitive tools over feature-rich but confusing interfaces.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Security By Design
+Authentication and authorization at every layer. Security is non-negotiable and cannot be retrofitted.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Rationale**: Task management involves sensitive business information. A single breach destroys trust.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Performance Matters
+Sub-second response times for all interactions. Performance targets are requirements, not aspirations.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**Rationale**: Slow tools disrupt workflow. Performance directly impacts user adoption and satisfaction.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Mobile-Friendly
+Responsive design, not separate mobile apps. The web interface must work seamlessly on all device sizes.
+
+**Rationale**: Team members work from various devices. Maintaining separate mobile apps increases complexity and violates Principle I.
+
+## Technical Constraints
+
+### Must Use
+- **Backend**: Laravel 11+ (PHP 8.3+) 
+- **Frontend**: Blade Templates + Livewire
+- **Database**: MySQL or PostgreSQL
+- **Authentication**: Laravel Breeze atau Jetstream 
+- **Deployment**: Containerized (Docker)
+
+### Must Avoid
+- No complex microservices (keep it monolithic for now)
+- No separate frontend frameworks (React, Angular, Vue, etc.)
+- No over-engineered authentication flows (stick to Laravel Breeze or Jetstream)
+
+**Rationale**: These constraints enforce Principle I (Simplicity First) by limiting architectural complexity and preventing technology sprawl.
+
+## Quality Standards
+
+### Code Quality
+- Strict Typing and Null Safety  MUST be enabled project-wide
+- Static Analysis & Linters  MUST be enabled
+- EditorConfig MUST be configured for consistent formatting
+- All public methods MUST be documented with XML comments
+
+### Testing
+- Unit tests for business logic (80%+ coverage REQUIRED)
+- Integration tests for all API endpoints
+- End-to-end tests for critical user flows (defined as: create team, create task, assign task, complete task)
+
+**Enforcement**: Pull requests failing coverage or missing critical path tests will be rejected.
+
+### Performance
+- Page load time < 2 seconds (measured at p95)
+- API response time < 500ms (measured at p95)
+- Database queries MUST be optimized (execution plans reviewed during code review)
+
+**Enforcement**: Features that regress performance targets will be rolled back.
+
+### Security
+- OWASP Top 10 MUST be addressed for all user-facing features
+- Dependencies MUST be scanned weekly (automated via CI/CD)
+- SQL injection prevention: parameterized queries ONLY (raw SQL prohibited)
+- XSS protection: all user input MUST be sanitized
+
+**Enforcement**: Security violations block deployment.
+
+## Non-Goals (What We're NOT Building)
+
+Explicitly out of scope to prevent feature creep:
+
+- ❌ Project management (Gantt charts, resource allocation, burndown charts)
+- ❌ Time tracking or invoicing
+- ❌ Complex workflows or automation (no custom workflow engines)
+- ❌ Native mobile apps (web-first per Principle V)
+- ❌ Real-time video/chat (out of scope for task management)
+
+**Rationale**: These features violate Principle I (Simplicity First) and expand scope beyond small team task management. Feature requests in these categories should be politely declined.
+
+## Success Criteria
+
+### MVP (Version 1.0)
+- Users can create teams
+- Users can create, assign, and complete tasks
+- Users can see team activity in real-time
+- Application is secure (authentication required, OWASP Top 10 addressed)
+- Application is fast (performance targets met)
+
+### Future Enhancements (Post-MVP)
+Considered only after MVP is stable and validated with users:
+- Task comments and attachments
+- Task dependencies and blocking relationships
+- Email notifications
+- Calendar integration (read-only)
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### Amendment Process
+1. Amendments proposed via pull request to this file
+2. Proposed changes must include:
+   - Rationale for the change
+   - Impact assessment on existing features/plans
+   - Migration plan if breaking change
+3. Approval requires: project maintainer sign-off
+4. Constitution takes precedence over all other documents
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+### Versioning Policy
+Semantic versioning (MAJOR.MINOR.PATCH):
+- **MAJOR**: Backward incompatible changes (principle removal, constraint changes that invalidate existing code)
+- **MINOR**: New principle or section added, material expansion of guidance
+- **PATCH**: Clarifications, wording improvements, non-semantic refinements
+
+### Compliance Review
+- All feature specifications MUST reference this constitution
+- All implementation plans MUST include "Constitution Check" section
+- Code reviews MUST verify adherence to quality standards and technical constraints
+- Violations MUST be documented in plan.md Complexity Tracking section
+
+### Review Cadence
+Constitution reviewed quarterly or when significant architectural decisions arise.
+
+**Version**: 1.0.0 | **Ratified**: 2026-05-19 | **Last Amended**: 2026-05-19
